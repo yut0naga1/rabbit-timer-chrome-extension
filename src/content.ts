@@ -12,14 +12,16 @@ const CSS = `
 :host { all: initial; }
 .wrap { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 28px 8px; z-index: 2147483647;
   font: 13px/1 system-ui, sans-serif; color: #fff; pointer-events: none; display: flex; flex-direction: column; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.track { position: relative; height: 6px; margin: 34px 16px 6px 0; border-radius: 3px; background: rgba(110,110,110,.55); box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+.track { position: relative; height: 6px; margin: 50px 72px 6px 0; border-radius: 3px; background: rgba(110,110,110,.55); box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
 .fill { height: 100%; border-radius: 3px; transition: width 1s linear, background .3s; }
-.runner { position: absolute; top: -32px; width: 32px; height: 32px; transform: translateX(-50%); }
+.runner { position: absolute; top: -45px; width: 48px; height: 48px; transform: translateX(-50%); }
 .runner > svg, .runner > img, .goal > svg, .goal > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .rabbit { transition: left 1s linear; }
 .turtle { transition: left .4s ease; }
 .hop { animation: hop .6s ease-in-out infinite alternate; }
-.goal { position: absolute; right: -18px; top: -32px; width: 32px; height: 32px; }
+.goal { position: absolute; right: -24px; top: -45px; width: 48px; height: 48px; }
+.flag { position: absolute; left: calc(100% + 26px); bottom: 0; height: 40px; border-left: 3px solid #fff; box-shadow: -1px 0 0 #444; }
+.flag-text { display: block; padding: 4px 6px; border: 1px solid #444; border-left: 0; border-radius: 0 4px 4px 0; background: #fff; color: #222; text-shadow: none; font: 700 12px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .info { align-self: flex-end; display: inline-flex; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 10px; background: rgba(0,0,0,.55); pointer-events: auto; cursor: pointer; user-select: none; }
 .time { font-variant-numeric: tabular-nums; font-weight: 700; }
 @keyframes hop { to { transform: translateX(-50%) translateY(-4px); } }
@@ -54,6 +56,7 @@ function mount() {
         el('span', 'runner turtle'),
         el('span', 'runner rabbit hop'),
         el('span', 'goal'),
+        el('span', 'flag', '', el('span', 'flag-text')),
       ),
       info,
     ),
@@ -122,6 +125,7 @@ function render() {
   q('.rabbit').style.left = `${v.timeRatio * 100}%`
   q('.rabbit').classList.toggle('hop', !paused)
   q('.turtle').style.left = `${v.slideRatio * 100}%`
+  q('.flag-text').textContent = `${pos.page}/${pos.total}`
   const t = q('.time')
   t.textContent = v.remaining
   t.style.color = color

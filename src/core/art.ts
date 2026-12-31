@@ -5,6 +5,8 @@
  *   （Google スライドは Trusted Types で innerHTML を拒否するため）。
  *   SVG 文字列・data URI への変換も用意している。
  */
+import { cuteGoal, cuteRabbit, cuteTurtle } from './art-cute'
+
 export type ArtKey = 'rabbit' | 'turtle' | 'goal'
 export const ART_KEYS: ArtKey[] = ['rabbit', 'turtle', 'goal']
 
@@ -39,18 +41,6 @@ interface Palette {
   shellDark: string
   skin: string
   belly: string
-}
-
-const CUTE: Palette = {
-  body: '#ffffff',
-  line: '#6b4f45',
-  ear: '#ffc2d1',
-  cheek: '#ffb3c1',
-  nose: '#ff8fa3',
-  shell: '#7ccf94',
-  shellDark: '#4fa86c',
-  skin: '#b5e3a8',
-  belly: '#f0e0a8',
 }
 
 const SIMPLE: Palette = {
@@ -118,23 +108,6 @@ function turtle(p: Palette): Figure {
   }
 }
 
-function carrot(p: Palette): Figure {
-  const s = st(p)
-  const leaf = p === CUTE ? '#5fb36b' : '#ececec'
-  const body = p === CUTE ? '#ff9a3c' : '#ffffff'
-  const groove = p === CUTE ? '#e57a1a' : p.line
-  return {
-    viewBox: '0 0 64 64',
-    shapes: [
-      { t: 'path', a: { d: 'M32 20 Q22 8 17 10 Q21 17 29 22 Z', fill: leaf, ...s } },
-      { t: 'path', a: { d: 'M32 20 Q31 5 36 3 Q38 13 35 22 Z', fill: leaf, ...s } },
-      { t: 'path', a: { d: 'M32 20 Q43 9 48 12 Q42 17 35 22 Z', fill: leaf, ...s } },
-      { t: 'path', a: { d: 'M19 22 Q32 15 45 22 Q47 25 43 31 L33.5 60 Q32 62.5 30.5 60 L21 31 Q17 25 19 22 Z', fill: body, ...s } },
-      { t: 'path', a: { d: 'M25 32 H30 M35 42 H40 M28 50 H33', fill: 'none', stroke: groove, 'stroke-width': 2, 'stroke-linecap': 'round' } },
-    ],
-  }
-}
-
 /** 市松模様の旗（シンプル用のゴール） */
 function flag(p: Palette): Figure {
   const s = st(p)
@@ -153,7 +126,7 @@ function flag(p: Palette): Figure {
 }
 
 export const ART_SETS: Record<string, ArtSet> = {
-  cute: { id: 'cute', name: 'かわいい', rabbit: rabbit(CUTE), turtle: turtle(CUTE), goal: carrot(CUTE) },
+  cute: { id: 'cute', name: 'かわいい', rabbit: cuteRabbit, turtle: cuteTurtle, goal: cuteGoal },
   simple: { id: 'simple', name: 'シンプル', rabbit: rabbit(SIMPLE), turtle: turtle(SIMPLE), goal: flag(SIMPLE) },
 }
 
