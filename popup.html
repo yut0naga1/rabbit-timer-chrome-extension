@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; width: 300px; padding: 12px; }
+  label.row { display: block; margin-bottom: 10px; }
+  input[type=number] { width: 70px; }
+  h2 { font-size: 13px; margin: 14px 0 6px; }
+  .img-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .img-row .name { width: 52px; }
+  .thumb { width: 32px; height: 32px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px; background: #fafafa; }
+  .img-row input[type=file] { width: 110px; font-size: 11px; }
+  button { font-size: 11px; }
+  small { color: #666; display: block; margin-top: 8px; }
+  #msg { color: #c0392b; min-height: 1em; }
+</style>
+<label class="row">持ち時間（分）<br><input id="duration" type="number" min="1" max="600"></label>
+<label class="row"><input id="enabled" type="checkbox"> タイマーを表示する</label>
+<label class="row">イラスト<br><select id="art"></select></label>
+
+<h2>自分の画像に差し替え（任意）</h2>
+<div class="img-row" data-key="rabbit"><span class="name">うさぎ</span><img class="thumb" alt=""><input type="file" accept="image/*"><button type="button">戻す</button></div>
+<div class="img-row" data-key="turtle"><span class="name">かめ</span><img class="thumb" alt=""><input type="file" accept="image/*"><button type="button">戻す</button></div>
+<div class="img-row" data-key="goal"><span class="name">ゴール</span><img class="thumb" alt=""><input type="file" accept="image/*"><button type="button">戻す</button></div>
+<div id="msg"></div>
+<small>右向きの画像だと、進む向きと合います。128px に縮小して保存します。<br>時間表示のクリックで一時停止、ダブルクリックでリセット。</small>
+<script src="popup.js"></script>

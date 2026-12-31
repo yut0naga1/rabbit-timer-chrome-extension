@@ -1,0 +1,18 @@
+{
+  "name": "rabbit-timer-chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "うさぎとかめのタイマー: Google スライドのスライドショーに、経過時間とスライドの進み具合を並べて表示する Chrome 拡張",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.300",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
