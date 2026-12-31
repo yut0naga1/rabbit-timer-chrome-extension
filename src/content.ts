@@ -3,8 +3,28 @@ import { isPresenting, mountTarget, readPosition } from './detect'
 import { DEFAULTS, loadSettings, type Settings } from './settings'
 
 let settings: Settings = { ...DEFAULTS }
-let elapsed = 0
 let paused = false
+// 経過時間は実時刻から求める（タイマーの呼び出しが間引かれても遅れないように）
+let bankedMs = 0
+let runningSince: number | null = null
+
+const elapsedSec = () => Math.floor((bankedMs + (runningSince === null ? 0 : Date.now() - runningSince)) / 1000)
+
+function setPaused(next: boolean) {
+  if (next && runningSince !== null) {
+    bankedMs += Date.now() - runningSince
+    runningSince = null
+  } else if (!next && paused) {
+    runningSince = Date.now()
+  }
+  paused = next
+}
+
+function resetClock() {
+  bankedMs = 0
+  runningSince = null
+  paused = false
+}
 let host: HTMLElement | null = null
 let root: ShadowRoot | null = null
 
@@ -65,12 +85,12 @@ function mount() {
   let clickTimer: ReturnType<typeof setTimeout> | undefined
   info.addEventListener('click', () => {
     clearTimeout(clickTimer)
-    clickTimer = setTimeout(() => (paused = !paused), 250)
+    clickTimer = setTimeout(() => setPaused(!paused), 250)
   })
   info.addEventListener('dblclick', () => {
     clearTimeout(clickTimer)
-    elapsed = 0
-    paused = false
+    resetClock()
+    runningSince = Date.now()
   })
   mountTarget().appendChild(h)
   // 組み立てに失敗したときに半端な host を残さないよう、最後に代入する
@@ -112,10 +132,14 @@ function render() {
     host = null
     root = null
   }
-  const pos = settings.enabled && isPresenting() ? readPosition() : null
+  const presenting = isPresenting()
+  // 発表を終えたら、次の発表は最初から数える
+  if (!presenting) resetClock()
+  const pos = settings.enabled && presenting ? readPosition() : null
   if (!pos) return unmount()
   if (!host) mount()
-  const v = computeState({ elapsed, durationSec: settings.duration * 60, page: pos.page, total: pos.total })
+  if (!paused && runningSince === null) runningSince = Date.now()
+  const v = computeState({ elapsed: elapsedSec(), durationSec: settings.duration * 60, page: pos.page, total: pos.total })
   applyArt()
   const color = COLORS[v.state]
   const q = <T extends HTMLElement>(s: string) => root!.querySelector(s) as T
@@ -137,10 +161,6 @@ async function init() {
   chrome.storage.onChanged.addListener(async () => {
     settings = await loadSettings()
   })
-  setInterval(() => {
-    // スライドショー中だけ時間を進める
-    if (!paused && host) elapsed += 1
-    render()
-  }, 1000)
+  setInterval(render, 250)
 }
 init()

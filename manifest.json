@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "うさぎとかめタイマー for Google スライド",
-  "version": "0.1.0",
+  "name": "うさぎとかめタイマー for Google Slides™",
+  "version": "0.1.1",
   "description": "スライドショー画面に、経過時間(🐇)とスライドの進み具合(🐢)を並べて表示します。",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "permissions": ["storage"],
-  "host_permissions": ["https://docs.google.com/presentation/*"],
   "content_scripts": [
     {
       "matches": ["https://docs.google.com/presentation/*"],

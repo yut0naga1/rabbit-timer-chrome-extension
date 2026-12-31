@@ -105,4 +105,39 @@ describe('content', () => {
     expect(q('.rabbit img')).toBeNull()
     expect(q('.rabbit svg')).not.toBeNull()
   })
+
+  it('発表をやり直すと、残り時間と一時停止を引き継がない', async () => {
+    present()
+    await start()
+    await tick(11)
+    info().click()
+    await tick(1)
+    document.body.innerHTML = ''
+    await tick(5)
+    present()
+    await tick(1)
+    expect(q('.time').textContent).toBe('01:00')
+    expect(q('.label').textContent).not.toContain('一時停止中')
+  })
+
+  it('ページ番号が一時的に読めなくても、時間はリセットしない', async () => {
+    present()
+    await start()
+    await tick(11)
+    const a11y = document.querySelector('.punch-viewer-svgpage-a11yelement')!
+    a11y.setAttribute('aria-label', '')
+    await tick(5)
+    a11y.setAttribute('aria-label', 'スライド 2/11: ')
+    await tick(1)
+    expect(q('.time').textContent).toBe('00:44')
+  })
+
+  it('タイマーが間引かれても、実時間で進む', async () => {
+    present()
+    await start()
+    await tick(1)
+    vi.setSystemTime(Date.now() + 30_000)
+    await tick(1)
+    expect(q('.time').textContent).toBe('00:29')
+  })
 })
