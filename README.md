@@ -16,6 +16,10 @@ Rabbit の開発元とは関係のない、非公式の個人制作です。
 
 ## 入れ方
 
+[Chrome ウェブストア](https://chromewebstore.google.com/detail/hdjkhglgemnopclhggpikkjnaaidjbjp) から追加し、拡張のアイコンから持ち時間とイラストを設定して、Google スライドでスライドショーを開始します。
+
+### ソースから入れる場合
+
 1. `npm i && npm run build`
 2. `chrome://extensions` でデベロッパーモードをオンにし、「パッケージ化されていない拡張機能を読み込む」で `dist` を選ぶ
 3. 拡張のアイコンから持ち時間とイラストを設定し、Google スライドでスライドショーを開始
