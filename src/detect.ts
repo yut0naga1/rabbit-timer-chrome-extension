@@ -21,7 +21,7 @@ const OVERLAY_SELECTOR = '.punch-full-screen-element'
 const IFRAME_SELECTOR = 'iframe.punch-present-iframe'
 
 // 「スライド 3/12」「Slide 3 of 12」など
-const POS_RE = /(\d+)\s*(?:\/|of|枚中の?)\s*(\d+)/i
+const POS_RE = /(\d+)\s*(?:\/|of)\s*(\d+)/i
 
 /** スライドを描画している文書（トップ文書と、発表用 iframe の中身） */
 function viewerDocs(): Document[] {

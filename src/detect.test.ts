@@ -12,13 +12,12 @@ describe('readPosition', () => {
   it.each([
     ['スライド 2/159: ', 2, 159],
     ['Slide 3 of 12', 3, 12],
-    ['5枚中の 8', 5, 8],
   ])('「%s」を読める', (label, page, total) => {
     document.body.innerHTML = a11y(label)
     expect(readPosition()).toEqual({ page, total })
   })
 
-  it.each(['スライド 0/5', 'スライド 6/5', 'スライド', ''])('不正な「%s」は null', (label) => {
+  it.each(['スライド 0/5', 'スライド 6/5', '12枚中3枚目', 'スライド', ''])('不正・未対応の「%s」は null', (label) => {
     document.body.innerHTML = a11y(label)
     expect(readPosition()).toBeNull()
   })
